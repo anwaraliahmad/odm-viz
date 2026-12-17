@@ -47,7 +47,7 @@ async function decodeLAZ(buffer: ArrayBuffer, config?: DecodeConfig): Promise<LA
   await initializeWASM();
 
   const enableRGB = config?.enableRGB ?? true;
-  if (decoder!.isRGBEnabled() !== enableRGB) {
+  if (!decoder || decoder.isRGBEnabled() !== enableRGB) {
     /*  rebuild decoder if RGB flag changed  */
     decoder = new OptimizedDecoder({ enableRGB });
     decoder.setModule(wasmInstance!);

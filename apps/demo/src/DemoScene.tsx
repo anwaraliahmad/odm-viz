@@ -22,7 +22,7 @@ const MemoizedGrid = () => {
     []
   );
 
-  return <Grid {...config} />;
+  return <Grid {...config} rotation={[Math.PI / 2, 0, 0]} position={[0, 0, -60]} />;
 };
 
 function Scene({ onCameraReady }: { onCameraReady: (camera: THREE.Camera) => void }) {
@@ -51,10 +51,10 @@ function Scene({ onCameraReady }: { onCameraReady: (camera: THREE.Camera) => voi
   );
 }
 
+const SAMPLE_URL = '/sample.las';
+
 export default function DemoScene() {
-  const [srcUrl, setSrcUrl] = useState(
-    '/odm_export/odm_georeferencing/odm_georeferenced_model.laz'
-  );
+  const [srcUrl, setSrcUrl] = useState(SAMPLE_URL);
   const [fileBuffer, setFileBuffer] = useState<ArrayBuffer | null>(null);
   const [reloadToken, setReloadToken] = useState(0);
   const [camera, setCamera] = useState<THREE.Camera | null>(null);
@@ -70,7 +70,7 @@ export default function DemoScene() {
 
   const controls = useControls('Point Cloud', {
     pointSize: { value: 1.5, min: 0.5, max: 5, step: 0.1 },
-    decimate: { value: 10, min: 1, max: 50, step: 1 },
+    decimate: { value: 2, min: 1, max: 50, step: 1 },
     maxPoints: { value: 500_000, min: 100_000, max: 5_000_000, step: 100_000 },
     additive: false,
     sizeAttenuation: false,
@@ -131,7 +131,7 @@ export default function DemoScene() {
   const reloadModel = useCallback(() => setReloadToken((r) => r + 1), []);
   const loadSample = useCallback(() => {
     setFileBuffer(null);
-    setSrcUrl('/odm_export/odm_georeferencing/odm_georeferenced_model.laz');
+    setSrcUrl(SAMPLE_URL);
     setReloadToken((r) => r + 1);
   }, []);
 
@@ -220,7 +220,7 @@ export default function DemoScene() {
       </div>
 
       <Canvas
-        camera={{ position: [0, 0, 100], fov: 50, near: 0.1, far: 10000 }}
+        camera={{ position: [0, -800, 600], up: [0, 0, 1], fov: 50, near: 0.1, far: 10000 }}
         dpr={[1, Math.min(2, window.devicePixelRatio || 1)]}
       >
         <Suspense

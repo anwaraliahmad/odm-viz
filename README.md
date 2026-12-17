@@ -1,4 +1,5 @@
 # ODM Viz
+
 <img width="2391" height="1172" alt="image" src="https://github.com/user-attachments/assets/9416ba9a-8126-4ad5-87ca-f3e1ddc665a6" />
 
 Just a personal sandbox mashing together turborepo, r3f, wasm and more. Currently focused on 3D viz for point clouds. Currently provides a simple `.LAZ` file decoder with a pipeline to a real-time point cloud viewer.
@@ -65,10 +66,11 @@ This project is structured as a **Turborepo Monorepo** using **pnpm** for packag
     ```bash
     pnpm build
     ```
-4.  Start the demo app:
+4.  Start the demo app (opens at http://localhost:5173):
     ```bash
     pnpm dev
     ```
+    A synthetic sample cloud (`apps/demo/public/sample.las`) is generated automatically on first run; use **Load Sample** in the UI or pick your own `.laz`/`.las` file. Regenerate it with `pnpm --filter demo sample`.
 
 ---
 
@@ -130,7 +132,7 @@ This project enforces a **Conventional Commits** standard and uses **Changesets*
 ### CI
 
 - CI builds wasm first, then runs lint, typecheck, tests, and package builds.
-- A separate release workflow can be added later to publish on tags. See TODO.md.
+- A separate release workflow can be added later to publish on tags.
 
 ---
 
