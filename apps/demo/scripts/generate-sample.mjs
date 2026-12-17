@@ -46,11 +46,11 @@ for (let i = 0; i < N; i++) {
   });
 }
 [0, 1, 2].forEach((k) => buf.writeDoubleLE(min[k], 155 + k * 8));
-buf.writeDoubleLE(max[0], 179);
+buf.writeDoubleLE(Math.round((max[0] - min[0]) / SCALE) * SCALE + min[0], 179);
 buf.writeDoubleLE(min[0], 187);
-buf.writeDoubleLE(max[1], 195);
+buf.writeDoubleLE(Math.round((max[1] - min[1]) / SCALE) * SCALE + min[1], 195);
 buf.writeDoubleLE(min[1], 203);
-buf.writeDoubleLE(max[2], 211);
+buf.writeDoubleLE(Math.round((max[2] - min[2]) / SCALE) * SCALE + min[2], 211);
 buf.writeDoubleLE(min[2], 219);
 
 pts.forEach(([x, y, z], i) => {
@@ -58,6 +58,7 @@ pts.forEach(([x, y, z], i) => {
   buf.writeInt32LE(Math.round((x - min[0]) / SCALE), o);
   buf.writeInt32LE(Math.round((y - min[1]) / SCALE), o + 4);
   buf.writeInt32LE(Math.round((z - min[2]) / SCALE), o + 8);
+  buf.writeUInt8(0b00001001, o + 14);
   const t = (z - min[2]) / (max[2] - min[2] || 1);
   buf.writeUInt16LE(Math.round(65535 * t), o + 20);
   buf.writeUInt16LE(Math.round(65535 * (1 - Math.abs(t - 0.5) * 2)), o + 22);
