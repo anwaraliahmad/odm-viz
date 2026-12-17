@@ -81,7 +81,6 @@ export class OptimizedDecoder {
     }
 
     /* 4. read simple scalars */
-    const _xyzSize = mod.HEAPU32[outSizePtr >> 2];
     const pointCount = mod.HEAPU32[pointCountPtr >> 2];
     const boundsF32 = new Float32Array(mod.HEAPU8.buffer, boundsPtr, 6);
     const scalesF32 = new Float32Array(mod.HEAPU8.buffer, scalesPtr, 3);

@@ -35,9 +35,8 @@ jobs:
       - name: Lint
         run: pnpm run lint
 
-      # TODO: Re-enable typecheck
-      # - name: Typecheck
-      #   run: pnpm run typecheck
+      - name: Typecheck
+        run: pnpm run typecheck
 
       - name: Test
         run: pnpm run test

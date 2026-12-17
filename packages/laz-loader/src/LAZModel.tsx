@@ -47,6 +47,10 @@ export function LAZModel({
   const [version, setVersion] = useState(0); // Force re-render when geometry updates
   const isMounted = useRef(true);
 
+  // Keep callbacks in a ref so inline handlers don't retrigger loading on every render
+  const cbRef = useRef({ onLoad, onError, onStats, onProgress });
+  cbRef.current = { onLoad, onError, onStats, onProgress };
+
   const load = useCallback(async () => {
     if (!url && !buffer) return;
 
@@ -89,8 +93,8 @@ export function LAZModel({
             if (value) {
               chunks.push(value);
               received += value.byteLength;
-              if (onProgress && total > 0) {
-                onProgress(received, total);
+              if (cbRef.current.onProgress && total > 0) {
+                cbRef.current.onProgress(received, total);
               }
             }
           }
@@ -223,15 +227,15 @@ export function LAZModel({
       geomRef.current = g;
       setVersion((v) => v + 1);
 
-      if (onStats) {
-        onStats({
+      if (cbRef.current.onStats) {
+        cbRef.current.onStats({
           decodeMs,
           decodedPoints: decoded.positions.length / 3,
           displayedPoints: positions.length / 3,
         });
       }
 
-      onLoad?.();
+      cbRef.current.onLoad?.();
     } catch (error: unknown) {
       // if aborted, silently ignore
       if (error && typeof error === 'object' && 'name' in error && error.name === 'AbortError') {
@@ -241,15 +245,15 @@ export function LAZModel({
       const msg = error instanceof Error ? error.message : String(error);
       console.error('Error loading LAZ model:', error);
       setErrorText(msg);
-      if (isMounted.current && onError) {
-        onError(error instanceof Error ? error : new Error(msg));
+      if (isMounted.current && cbRef.current.onError) {
+        cbRef.current.onError(error instanceof Error ? error : new Error(msg));
       }
     } finally {
       if (isMounted.current) {
         setLoading(false);
       }
     }
-  }, [url, buffer, decimate, maxPoints, onLoad, onError, onProgress, onStats, colorMode]);
+  }, [url, buffer, decimate, maxPoints, colorMode]);
 
   // Load the model when the component mounts or reloadToken changes
   useEffect(() => {
